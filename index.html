@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3 Client Hub - SSS Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav id="navbar" class="bg-dark-blue text-white fixed w-full top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold">S3 Client Hub</h1>
+                        <p class="text-xs text-gray-300">SSS Solutions</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="user-menu" class="hidden">
+                        <span id="username-display" class="text-sm"></span>
+                        <button id="logout-btn" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                    <div id="auth-menu" class="space-x-2">
+                        <button id="login-btn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button id="register-btn" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16 min-h-screen bg-gray-50">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-900 to-blue-700">
+            <div class="text-center text-white p-8">
+                <div class="mb-8">
+                    <i class="fas fa-building text-6xl mb-4"></i>
+                    <h1 class="text-4xl font-bold mb-2">S3 Client Hub</h1>
+                    <p class="text-xl text-blue-200">SSS Solutions</p>
+                    <p class="text-sm text-blue-300 mt-2">www.s3solution.co.in</p>
+                </div>
+                <p class="text-lg mb-8 max-w-md mx-auto">
+                    आपके बिज़नेस के लिए सम्पूर्ण प्रोडक्ट और सर्विस मैनेजमेंट सिस्टम
+                </p>
+                <div class="space-x-4">
+                    <button id="welcome-login" class="bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login करें
+                    </button>
+                    <button id="welcome-register" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition">
+                        <i class="fas fa-user-plus mr-2"></i>Register करें
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+            <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Login</h2>
+                    <button class="close-modal text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Email या Phone Number
+                        </label>
+                        <input type="text" id="login-email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Password
+                        </label>
+                        <input type="password" id="login-password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login करें
+                    </button>
+                </form>
+                <p class="text-center text-sm text-gray-600 mt-4">
+                    अकाउंट नहीं है? <button id="switch-to-register" class="text-blue-600 hover:underline">Register करें</button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+            <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Register</h2>
+                    <button class="close-modal text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            पूरा नाम
+                        </label>
+                        <input type="text" id="register-name" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Email
+                        </label>
+                        <input type="email" id="register-email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Phone Number
+                        </label>
+                        <input type="tel" id="register-phone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Company Name (Optional)
+                        </label>
+                        <input type="text" id="register-company" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
+                            Password
+                        </label>
+                        <input type="password" id="register-password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500" required minlength="6">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-user-plus mr-2"></i>Register करें
+                    </button>
+                </form>
+                <p class="text-center text-sm text-gray-600 mt-4">
+                    पहले से अकाउंट है? <button id="switch-to-login" class="text-blue-600 hover:underline">Login करें</button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard (Customer View) -->
+        <div id="customer-dashboard" class="hidden">
+            <!-- Customer Navigation -->
+            <div class="bg-white border-b">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex space-x-8 overflow-x-auto">
+                        <button class="dashboard-tab active py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-medium" data-tab="products">
+                            <i class="fas fa-box mr-2"></i>Products
+                        </button>
+                        <button class="dashboard-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="services">
+                            <i class="fas fa-cogs mr-2"></i>Services
+                        </button>
+                        <button class="dashboard-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="orders">
+                            <i class="fas fa-shopping-cart mr-2"></i>My Orders
+                        </button>
+                        <button class="dashboard-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="profile">
+                            <i class="fas fa-user mr-2"></i>Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                
+                <!-- Products Tab -->
+                <div id="products-tab" class="tab-content">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Products</h2>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="product-search" placeholder="Products search करें..." class="flex-1 px-4 py-2 border rounded-lg">
+                            <select id="product-category" class="px-4 py-2 border rounded-lg">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Services Tab -->
+                <div id="services-tab" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Services</h2>
+                        <input type="text" id="service-search" placeholder="Services search करें..." class="w-full sm:w-1/2 px-4 py-2 border rounded-lg">
+                    </div>
+                    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Services will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders-tab" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">My Orders</h2>
+                        <div class="flex gap-4 mb-4">
+                            <select id="order-status-filter" class="px-4 py-2 border rounded-lg">
+                                <option value="">All Orders</option>
+                                <option value="pending">Order Received</option>
+                                <option value="processing">In Process</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="orders-list" class="space-y-4">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profile-tab" class="tab-content hidden">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Profile Information</h2>
+                        <form id="profile-form" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">पूरा नाम</label>
+                                <input type="text" id="profile-name" class="w-full px-3 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                                <input type="email" id="profile-email" class="w-full px-3 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Phone</label>
+                                <input type="tel" id="profile-phone" class="w-full px-3 py-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Company</label>
+                                <input type="text" id="profile-company" class="w-full px-3 py-2 border rounded-lg">
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                                Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="hidden">
+            <!-- Admin Navigation -->
+            <div class="bg-white border-b">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex space-x-8 overflow-x-auto">
+                        <button class="admin-tab active py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-medium" data-tab="overview">
+                            <i class="fas fa-chart-dashboard mr-2"></i>Overview
+                        </button>
+                        <button class="admin-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="manage-products">
+                            <i class="fas fa-box mr-2"></i>Products
+                        </button>
+                        <button class="admin-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="manage-services">
+                            <i class="fas fa-cogs mr-2"></i>Services
+                        </button>
+                        <button class="admin-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="manage-orders">
+                            <i class="fas fa-shopping-cart mr-2"></i>Orders
+                        </button>
+                        <button class="admin-tab py-4 px-2 border-b-2 border-transparent hover:border-gray-300" data-tab="manage-users">
+                            <i class="fas fa-users mr-2"></i>Users
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div id="admin-overview-tab" class="admin-tab-content">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                                    <i class="fas fa-users text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-600">Total Users</p>
+                                    <p class="text-2xl font-bold" id="total-users">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                    <i class="fas fa-box text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-600">Total Products</p>
+                                    <p class="text-2xl font-bold" id="total-products">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                                    <i class="fas fa-cogs text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-600">Total Services</p>
+                                    <p class="text-2xl font-bold" id="total-services">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-orange-100 text-orange-600">
+                                    <i class="fas fa-shopping-cart text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-600">Total Orders</p>
+                                    <p class="text-2xl font-bold" id="total-orders">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Products Management -->
+                <div id="admin-manage-products-tab" class="admin-tab-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Manage Products</h2>
+                        <button id="add-product-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-plus mr-2"></i>Add Product
+                        </button>
+                    </div>
+                    <div id="admin-products-list" class="bg-white rounded-lg shadow overflow-hidden">
+                        <!-- Products table will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Admin Services Management -->
+                <div id="admin-manage-services-tab" class="admin-tab-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Manage Services</h2>
+                        <button id="add-service-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-plus mr-2"></i>Add Service
+                        </button>
+                    </div>
+                    <div id="admin-services-list" class="bg-white rounded-lg shadow overflow-hidden">
+                        <!-- Services table will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Admin Orders Management -->
+                <div id="admin-manage-orders-tab" class="admin-tab-content hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Manage Orders</h2>
+                    <div id="admin-orders-list" class="bg-white rounded-lg shadow overflow-hidden">
+                        <!-- Orders table will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Admin Users Management -->
+                <div id="admin-manage-users-tab" class="admin-tab-content hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Manage Users</h2>
+                    <div id="admin-users-list" class="bg-white rounded-lg shadow overflow-hidden">
+                        <!-- Users table will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Order Confirmed!</h3>
+                <p class="text-sm text-gray-500 mb-4">आपका ऑर्डर सफलतापूर्वक प्राप्त हो गया है।</p>
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <p class="text-sm"><strong>Order ID:</strong> <span id="order-id-display"></span></p>
+                    <p class="text-sm"><strong>Status:</strong> <span class="text-blue-600">Order Received</span></p>
+                </div>
+                <button id="close-order-modal" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8">
+            <div class="flex items-center justify-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                <span class="ml-3 text-gray-700">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>
